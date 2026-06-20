@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">
+
+    Search Results
+
+</h2>
+
+{% for user in users %}
+
+<div class="card shadow-sm mb-3">
+
+    <div class="card-body">
+
+        <div class="d-flex align-items-center">
+
+            {% if user.profile.profile_pic %}
+
+                <img
+                src="{{ user.profile.profile_pic.url }}"
+                width="60"
+                height="60"
+                class="rounded-circle me-3">
+
+            {% else %}
+
+                <img
+                src="https://via.placeholder.com/60"
+                width="60"
+                height="60"
+                class="rounded-circle me-3">
+
+            {% endif %}
+
+            <div class="flex-grow-1">
+
+                <a
+                href="{% url 'user_profile' user.id %}"
+                class="text-decoration-none">
+
+                    <h5 class="mb-1">
+
+                        {{ user.username }}
+
+                    </h5>
+
+                </a>
+
+                <small class="text-muted">
+
+                    {{ user.profile.bio|truncatechars:50 }}
+
+                </small>
+
+            </div>
+
+            <a
+            href="{% url 'user_profile' user.id %}"
+            class="btn btn-outline-primary">
+
+                View Profile
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% empty %}
+
+<div class="alert alert-info">
+
+    No Users Found
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

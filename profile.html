@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card shadow border-0 mb-4">
+
+    <div class="card-body">
+
+        <div class="row align-items-center">
+
+            <div class="col-md-4 text-center">
+
+                {% if user.profile.profile_pic %}
+
+                    <img
+                    src="{{ user.profile.profile_pic.url }}"
+                    width="180"
+                    height="180"
+                    class="rounded-circle border shadow">
+
+                {% else %}
+
+                    <img
+                    src="https://via.placeholder.com/180"
+                    class="rounded-circle border shadow">
+
+                {% endif %}
+
+            </div>
+
+            <div class="col-md-8">
+
+                <h2 class="mb-3">
+
+                    {{ user.username }}
+
+                </h2>
+
+                <div class="d-flex gap-4 mb-3">
+
+                    <div>
+                        <strong>
+                            {{ posts.count }}
+                        </strong>
+                        Posts
+                    </div>
+
+                    <div>
+                        <strong>
+                            {{ user.followers.count }}
+                        </strong>
+                        Followers
+                    </div>
+
+                    <div>
+                        <strong>
+                            {{ user.following.count }}
+                        </strong>
+                        Following
+                    </div>
+
+                </div>
+
+                <p>
+
+                    {{ user.profile.bio }}
+
+                </p>
+
+                <a
+                href="{% url 'edit_profile' %}"
+                class="btn btn-outline-dark">
+
+                    Edit Profile
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<h3 class="mb-4">
+
+    My Posts
+
+</h3>
+
+<div class="row">
+
+    {% for post in posts %}
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card shadow h-100">
+
+                {% if post.image %}
+
+                    <img
+                    src="{{ post.image.url }}"
+                    class="card-img-top">
+
+                {% endif %}
+
+                <div class="card-body">
+
+                    <p>
+
+                        {{ post.content }}
+
+                    </p>
+
+                </div>
+
+                <div class="card-footer bg-white">
+
+                    ❤️ {{ post.like_set.count }}
+
+                    &nbsp;&nbsp;
+
+                    💬 {{ post.comment_set.count }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="text-center">
+
+            <h4>
+
+                No Posts Yet
+
+            </h4>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
